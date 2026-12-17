@@ -1,3 +1,6 @@
+// Resolve local files under the repository path on GitHub Pages.
+import { assetUrl } from '../assetUrl'
+
 // Shared navigation, images and headings keep pages visually consistent.
 import { Link, NavLink, useLocation } from 'react-router'
 import { useState } from 'react'
@@ -36,7 +39,7 @@ export function Label({ children }) {
 export function Photo({ image, alt = '' }) {
   const tile = ['reports', 'towers', 'coins', 'port'].includes(image)
   if (!tile)
-    return <img className="photo" loading="lazy" src={image} alt={alt} />
+    return <img className="photo" loading="lazy" src={assetUrl(image)} alt={alt} />
   return (
     <span
       className={'photo ' + image}

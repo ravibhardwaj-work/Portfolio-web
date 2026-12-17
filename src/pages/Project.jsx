@@ -1,3 +1,6 @@
+// Resolve local files under the repository path on GitHub Pages.
+import { assetUrl } from '../assetUrl'
+
 // Read the URL and match it to a published project.
 import { useParams } from 'react-router'
 import { projects } from '../content/projects'
@@ -29,7 +32,7 @@ function Block({ block }) {
     case 'links':
       return block.links.map((link) => (
         <p key={link.url}>
-          <a href={link.url} download={link.download}>
+          <a href={assetUrl(link.url)} download={link.download}>
             {link.name} ↗
           </a>
         </p>

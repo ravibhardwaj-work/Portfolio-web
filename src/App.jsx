@@ -68,7 +68,7 @@ function Site() {
 // Provide browser history to every link in the site.
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Site />
     </BrowserRouter>
   )

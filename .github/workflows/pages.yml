@@ -1,0 +1,56 @@
+# Build the portfolio on every main push, or manually from the Actions tab.
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Only the deployment job needs permission to publish.
+permissions:
+  contents: read
+
+# Finish the current deployment before publishing a newer build.
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  # Install exactly the dependencies recorded in package-lock.json.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Read the source without keeping Git credentials on disk.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Use Node 24 and cache npm downloads between runs.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      # Build the production website with Vite.
+      - run: npm ci
+      - run: npm run build
+      # Send only the finished website to the deployment job.
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  # Publish only successful builds from main, including manual runs.
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # Display the deployed site link in GitHub's deployment history.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Use GitHub's temporary credentials instead of a personal token.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

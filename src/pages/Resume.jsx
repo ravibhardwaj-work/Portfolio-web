@@ -1,3 +1,6 @@
+// Resolve local files under the repository path on GitHub Pages.
+import { assetUrl } from '../assetUrl'
+
 // Read all resume information from one content file.
 import {
   profile,
@@ -64,7 +67,7 @@ export default function Resume() {
       <p>{profile.introduction}</p>
       <Contact />
       {profile.resumePdf && (
-        <a className="pill" href={profile.resumePdf} download>
+        <a className="pill" href={assetUrl(profile.resumePdf)} download>
           Download resume ↓
         </a>
       )}

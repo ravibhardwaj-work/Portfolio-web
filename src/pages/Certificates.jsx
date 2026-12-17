@@ -1,3 +1,6 @@
+// Resolve local files under the repository path on GitHub Pages.
+import { assetUrl } from '../assetUrl'
+
 // Native dialogs manage keyboard focus and Escape for enlarged documents.
 import { useRef } from 'react'
 import { X } from 'lucide-react'
@@ -15,13 +18,13 @@ function Document({ item, large }) {
     // Use a noninteractive preview inside the thumbnail button.
     if (!large)
       return item.thumbnail ? (
-        <img src={item.thumbnail} alt="" />
+        <img src={assetUrl(item.thumbnail)} alt="" />
       ) : (
         <span className="paper">Open PDF</span>
       )
-    return <iframe title={item.title} src={item.file} />
+    return <iframe title={item.title} src={assetUrl(item.file)} />
   }
-  return <img src={item.file} alt={item.title} />
+  return <img src={assetUrl(item.file)} alt={item.title} />
 }
 
 // Hide extended metadata on the homepage while keeping the same preview.
@@ -58,7 +61,7 @@ function Certificate({ item, compact }) {
           <X />
         </button>
         <Document item={item} large />
-        {item.file && <a href={item.file}>Open original ↗</a>}
+        {item.file && <a href={assetUrl(item.file)}>Open original ↗</a>}
       </dialog>
     </article>
   )
