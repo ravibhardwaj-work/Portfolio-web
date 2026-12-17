@@ -1,0 +1,31 @@
+/* Shared paper, ink and surface colors. */
+:root {
+  --canvas: #efefee;
+  --white: #fafafa;
+  --sage: #99a39c;
+  --ink: #080808;
+  --dark: #050505;
+  --muted: #626462;
+  --line: #dadcd9;
+  --ghost: #dfe1de;
+  /* Pair modern body text with italic display type. */
+  --sans: 'Manrope Variable', sans-serif;
+  --serif: 'Cormorant Garamond Variable', serif;
+  --small: 13px;
+  --body: 16px;
+  --title: clamp(38px, 4.3vw, 62px);
+  --weight: 500;
+  --tight: -0.055em;
+  --leading: 1.08;
+  --reading: 1.6;
+  /* Shared dimensions, surface effects and motion. */
+  --width: 1320px;
+  --edge: clamp(14px, 2.2vw, 36px);
+  --section: clamp(76px, 9vw, 144px);
+  --gap: clamp(20px, 2vw, 32px);
+  --radius: 12px;
+  --pill: 100px;
+  --shadow: 0 8px 30px #0001;
+  --speed: 300ms;
+  --grain: 0.028;
+}

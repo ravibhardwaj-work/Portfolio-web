@@ -1,0 +1,134 @@
+/* Float a compact black capsule above every route. */
+nav {
+  position: fixed;
+  top: calc(var(--edge) + 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: var(--dark);
+  color: white;
+  padding: 8px 9px 8px 24px;
+  border-radius: var(--pill);
+  display: flex;
+  align-items: center;
+  gap: clamp(30px, 5vw, 85px);
+  font-size: var(--small);
+  box-shadow: var(--shadow);
+}
+/* Attach the small star to the wordmark. */
+.brand {
+  display: flex;
+  font-size: 19px;
+  letter-spacing: -0.055em;
+  font-weight: 650;
+}
+/* Keep page links on one line. */
+.links,
+.contact,
+.bottom {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+/* Mute inactive links. */
+.links a {
+  color: #ccc;
+  padding: 10px 0;
+}
+/* Highlight current destination and hover. */
+.links a:hover,
+.links a[aria-current] {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+/* Hide the mobile trigger on desktop. */
+.menu {
+  display: none;
+}
+/* Give the footer and discipline band the same deep black. */
+footer,
+.dark {
+  background: var(--dark);
+  color: white;
+  padding: 85px 0;
+}
+/* Allow long contact details to wrap. */
+.contact,
+.bottom {
+  flex-wrap: wrap;
+  font-size: var(--small);
+  margin-top: 32px;
+}
+/* Separate footer navigation. */
+.bottom {
+  border-top: 1px solid #333;
+  padding-top: 32px;
+}
+/* Keep secondary text legible against black. */
+footer small,
+.hero small {
+  color: white;
+}
+/* Anchor the large signature to the bottom. */
+.wordmark {
+  font-size: min(10.6vw, 162px);
+  margin-top: 70px;
+  text-align: center;
+}
+/* Adapt the floating menu to compact screens. */
+@media (max-width: 800px) {
+  /* Fit the capsule inside the hero. */
+  nav {
+    top: 26px;
+    width: min(84%, 480px);
+    gap: 12px;
+    justify-content: space-between;
+    padding: 6px 7px 6px 16px;
+  }
+  /* Make the toggle a generous tap target. */
+  .menu {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+  }
+  /* Hide closed destinations. */
+  .links {
+    display: none;
+  }
+  /* Expand destinations beneath the capsule. */
+  .links.open {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    display: grid;
+    gap: 3px;
+    padding: 16px 24px;
+    background: black;
+    border-radius: 20px;
+  }
+  /* Keep the contact action short. */
+  nav .pill {
+    padding: 8px 14px;
+    gap: 4px;
+  }
+}
+/* Keep the name and action on a single line on the smallest phones. */
+@media (max-width: 370px) {
+  /* Reduce gaps while keeping the menu tap target intact. */
+  nav {
+    width: 87%;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  /* Slightly reduce the wordmark size to fit the navigation. */
+  .brand {
+    font-size: 16px;
+  }
+  /* Retain the action label and remove the decorative arrow. */
+  nav .pill svg {
+    display: none;
+  }
+}

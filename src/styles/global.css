@@ -1,0 +1,213 @@
+/* Make widths include padding and leave room for fixed navigation. */
+* {
+  box-sizing: border-box;
+  scroll-margin-top: 118px;
+}
+/* Reset default margins for editorial layouts. */
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+/* Set paper and ink on every page. */
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font: var(--weight) var(--body)/var(--reading) var(--sans);
+  overflow-wrap: anywhere;
+}
+/* Apply a fine paper texture without blocking clicks. */
+body:after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: url('/assets/textures/grain.svg');
+  opacity: var(--grain);
+  z-index: 8;
+}
+/* Keep display typography compact. */
+h1,
+h2,
+h3,
+.wordmark {
+  font-weight: var(--weight);
+  letter-spacing: var(--tight);
+  line-height: var(--leading);
+}
+/* Scale article titles with screen width. */
+h1 {
+  font-size: clamp(48px, 7.5vw, 108px);
+  margin: 20px 0 45px;
+}
+/* Set the shared section scale. */
+h2 {
+  font-size: var(--title);
+}
+/* Use smaller captions for project and credential titles. */
+h3 {
+  font-size: clamp(20px, 1.75vw, 26px);
+  letter-spacing: -0.04em;
+}
+/* Accent select words with an italic serif. */
+em {
+  font: italic 500 1.13em/0.95 var(--serif);
+  letter-spacing: -0.05em;
+}
+/* Keep labels quiet. */
+small,
+figcaption {
+  font-size: var(--small);
+  color: var(--muted);
+}
+/* Align label symbols. */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+}
+/* Reset links and controls together. */
+a,
+button,
+summary {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--speed),
+    color var(--speed),
+    opacity var(--speed);
+}
+/* Let button typography inherit from its section. */
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+/* Use a two-tone focus outline on light or dark surfaces. */
+:focus-visible {
+  outline: 3px solid white;
+  box-shadow: 0 0 0 6px black;
+}
+/* Center standard page content. */
+.wrap {
+  width: min(86%, var(--width));
+  margin-inline: auto;
+}
+/* Reserve space for the floating bar on interior routes. */
+.page {
+  padding: clamp(130px, 14vw, 205px) 0 var(--section);
+}
+/* Space homepage sections. */
+.section {
+  margin-block: var(--section);
+}
+/* Align side labels and wider text columns. */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--gap);
+  align-items: start;
+}
+/* Give reusable link pills a compact white surface. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 10px 21px;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: var(--pill);
+  font-size: var(--small);
+}
+/* Invert active filters and dark actions. */
+.black,
+.filters [aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+/* Give controls a subtle hover response. */
+.pill:hover {
+  background: var(--ghost);
+  color: black;
+}
+/* Fit local files or a square from the editorial sheet inside a rounded frame. */
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background-size: 201% 201%;
+  filter: saturate(0.72);
+}
+/* Only named tiles use the photographic sheet. */
+span.photo {
+  background-image: url('/assets/images/editorial.jpg');
+}
+/* Show the upper right photograph. */
+.towers {
+  background-position: right top;
+}
+/* Show the lower left photograph. */
+.coins {
+  background-position: left bottom;
+}
+/* Show the final photograph. */
+.port {
+  background-position: right bottom;
+}
+/* Stack side labels above their content on phones. */
+@media (max-width: 760px) {
+  /* Reduce phone gutters. */
+  .wrap {
+    width: 90%;
+  }
+  /* Use one reading column. */
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  /* Disable transitions and reveals throughout the site. */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Ease new photos upward as they enter view in browsers with scroll timelines. */
+@keyframes reveal {
+  /* Start almost fully visible so slow scrolling never hides information. */
+  from {
+    opacity: 0.85;
+    transform: translateY(10px);
+  }
+  /* End at the gallery position. */
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Only animate when both the browser and the reader allow motion. */
+@supports (animation-timeline: view()) {
+  /* Keep static layouts for users who prefer less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Apply the effect to image frames rather than active controls. */
+    .crop,
+    .bio .photo {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}

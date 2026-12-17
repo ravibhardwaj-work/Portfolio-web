@@ -1,0 +1,7 @@
+<!-- Tile a monochrome noise filter to give flat surfaces a fine paper grain. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180">
+  <!-- Remove colour from the noise. -->
+  <filter id="grain"><feTurbulence baseFrequency=".86" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <!-- Paint one tile. CSS controls its opacity. -->
+  <rect width="100%" height="100%" filter="url(#grain)"/>
+</svg>

@@ -1,0 +1,226 @@
+/* Wrap project filters instead of overflowing the page. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Stagger the home and directory galleries with unequal columns. */
+.gallery {
+  display: grid;
+  grid-template-columns: 45% 39%;
+  justify-content: space-between;
+  align-items: start;
+  margin: 60px auto;
+  width: 90%;
+  text-align: left;
+  row-gap: 45px;
+  position: relative;
+  isolation: isolate;
+}
+/* Place a faint circular outline behind the collection. */
+.gallery:before {
+  content: '';
+  position: absolute;
+  width: 53%;
+  aspect-ratio: 1;
+  top: 16%;
+  left: 22%;
+  border: 3vw solid #00000009;
+  border-radius: 50%;
+  z-index: -1;
+}
+/* Offset even entries vertically. */
+.gallery > a:nth-child(even) {
+  margin-top: 28%;
+}
+/* Give the third project a more central position. */
+.gallery > a:nth-child(3n) {
+  width: 82%;
+  margin-left: 32%;
+}
+/* Clip the image to a softly rounded frame. */
+.crop,
+.lead {
+  overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: 1.2;
+}
+/* Vary the second frame to a portrait. */
+.gallery > a:nth-child(even) .crop {
+  aspect-ratio: 0.85;
+}
+/* Use a square for the third frame. */
+.gallery > a:nth-child(3n) .crop {
+  aspect-ratio: 1;
+}
+/* Center the square photographic tile inside each crop. */
+:is(.crop, .lead) .photo {
+  position: relative;
+  top: 50%;
+  translate: 0 -50%;
+  min-height: 100%;
+  transition: scale var(--speed);
+}
+/* Preserve tile proportions on tall crops. */
+.gallery > a:nth-child(even) span.photo {
+  width: 120%;
+  margin-left: -10%;
+}
+/* Scale the preview gently on hover. */
+.gallery a:hover .photo {
+  scale: 1.03;
+}
+/* Separate names and arrows beneath the photograph. */
+.gallery h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 5px;
+}
+/* Limit directory description width. */
+.gallery p {
+  margin-top: 10px;
+  max-width: 42ch;
+}
+/* Use a cinematic lead crop. */
+.lead {
+  aspect-ratio: 2.25;
+  margin: 45px 0;
+}
+/* Keep research prose within a comfortable measure. */
+.reading {
+  max-width: 740px;
+  margin: auto;
+}
+/* Separate blocks with a thin rule. */
+.reading section,
+.reading details {
+  margin: 40px 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+/* Fit article subheads to the reading width. */
+.reading h2 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+/* Arrange multiple supporting photos. */
+.pictures {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+}
+/* Use a neutral surface for assumptions. */
+.reading details {
+  background: white;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 18px;
+}
+/* Remove the browser triangle. */
+summary {
+  display: flex;
+  justify-content: space-between;
+}
+/* Mark collapsed notes with a plus. */
+summary:after {
+  content: '+';
+}
+/* Change the icon when expanded. */
+details[open] summary:after {
+  content: '−';
+}
+/* Give the note room below its heading. */
+details p {
+  margin-top: 15px;
+}
+/* Animate disclosure height where supported. */
+details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: hidden;
+  height: 0;
+  transition:
+    height var(--speed),
+    content-visibility var(--speed) allow-discrete;
+}
+/* Reveal the full note. */
+details[open]::details-content {
+  height: auto;
+}
+/* Keep values aligned across chart rows. */
+.bar {
+  display: grid;
+  grid-template-columns: 70px 1fr 60px;
+  align-items: center;
+  gap: 15px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 16px;
+}
+/* Use muted sage bars against white. */
+.bar svg {
+  width: 100%;
+  height: 26px;
+  fill: #556c62;
+  background: var(--white);
+}
+/* Contain wide numeric tables. */
+.scroll,
+pre {
+  overflow: auto;
+}
+/* Set research tables on a clean surface. */
+table {
+  width: 100%;
+  background: var(--white);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+/* Separate rows without vertical dividers. */
+td,
+th {
+  text-align: right;
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+/* Align row names to the left. */
+th:first-child {
+  text-align: left;
+}
+/* Mute column names. */
+thead {
+  color: var(--muted);
+}
+/* Keep code and its copy control together. */
+.code {
+  padding: 20px;
+  background: #171a19;
+  color: #eee;
+  border-radius: var(--radius);
+}
+/* Align language and copy button. */
+.code > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--small);
+}
+/* Highlight query keywords. */
+code b {
+  color: #aed4be;
+}
+/* Stack projects for phone reading. */
+@media (max-width: 760px) {
+  /* Clear the desktop offsets. */
+  .gallery {
+    display: block;
+    width: 100%;
+  }
+  /* Align project cards with page edges. */
+  .gallery > a:nth-child(n) {
+    display: block;
+    width: 100%;
+    margin: 38px 0;
+  }
+  /* Avoid overly shallow article images. */
+  .lead {
+    aspect-ratio: 1.35;
+  }
+}

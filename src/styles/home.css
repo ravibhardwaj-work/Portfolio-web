@@ -1,0 +1,256 @@
+/* Frame the supplied city photo without stretching it. */
+.hero {
+  position: relative;
+  margin: var(--edge);
+  border-radius: 21px;
+  overflow: hidden;
+  height: clamp(560px, 49vw, 810px);
+  color: white;
+  background:
+    linear-gradient(90deg, #0a191996, #0a191942 52%, transparent 80%),
+    linear-gradient(transparent 35%, #07141160),
+    url('/assets/images/city.jpg') center 63% / cover;
+}
+/* Place the identity in the quiet area of the skyline. */
+.identity,
+.intro {
+  position: absolute;
+  left: 5%;
+}
+/* Set the cover title above the light trails. */
+.identity {
+  top: 43%;
+}
+/* Scale the name to stay on one line on desktop. */
+.identity h1 {
+  margin: 10px 0;
+  font-size: clamp(62px, 7.1vw, 116px);
+}
+/* Limit the lower caption to three lines. */
+.intro {
+  bottom: 7%;
+  width: min(40%, 370px);
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+/* Provide a small downward reading cue. */
+.intro a {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  font-size: var(--small);
+  margin-top: 18px;
+}
+/* Use a single translucent project link near the edge. */
+.hero aside {
+  position: absolute;
+  right: 3%;
+  top: 25%;
+  width: 235px;
+  background: #16282098;
+  border: 1px solid #ffffff36;
+  backdrop-filter: blur(16px);
+  padding: 20px;
+  border-radius: 17px;
+}
+/* Separate the preview heading from its action. */
+aside h3 {
+  margin: 9px 0 32px;
+  font-size: 21px;
+  line-height: 1.2;
+}
+/* Align the cover button to the right. */
+aside .pill {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+}
+/* Tuck the first statement closer to the cover. */
+#about {
+  margin-top: clamp(64px, 6vw, 96px);
+}
+/* Balance the about statement against its label. */
+#about h2 {
+  text-align: right;
+  text-wrap: balance;
+}
+/* Offset the editorial photo and copy. */
+.bio {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--gap);
+  max-width: 800px;
+  margin: 54px auto 0;
+}
+/* Space the resume link below the biography. */
+.bio .pill,
+.section h2 + .pill {
+  margin-top: 30px;
+}
+/* Center selected research. */
+.center {
+  text-align: center;
+}
+/* Mute the sample disclosure. */
+.center > p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+/* Place the changing caption beside topic buttons. */
+.subjects {
+  display: grid;
+  grid-template-columns: 30% 56%;
+  justify-content: space-between;
+}
+/* Use a compact editorial thumbnail. */
+.subjects .photo {
+  max-width: 185px;
+  margin: 30px 0 16px;
+}
+/* Keep descriptions readable on black. */
+.subjects p {
+  max-width: 300px;
+  font-size: 15px;
+  color: #ddd;
+}
+/* Stack choices with faint rules. */
+.subjects button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: #999;
+  font-size: clamp(25px, 3.5vw, 54px);
+  letter-spacing: var(--tight);
+  padding: 14px 0;
+  border-bottom: 1px solid #333;
+}
+/* Show the selected topic in white. */
+.subjects button:is(:hover, [aria-pressed='true']) {
+  color: white;
+}
+/* Raise the small numeric index. */
+sup {
+  font-size: 12px;
+  letter-spacing: 0;
+  margin-left: 10px;
+}
+/* Combine horizontal and tall overview tiles. */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 40px;
+}
+/* Anchor sparse text at the lower edge. */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  min-height: 175px;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Position each arrow at the upper right. */
+.tile svg {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+/* Reset tile caption spacing. */
+.tile small {
+  letter-spacing: 0;
+}
+/* Stretch the resume feature across two columns. */
+.wide {
+  grid-column: span 2;
+  font-size: var(--title);
+}
+/* Give research a tall photographic background. */
+.visual {
+  grid-row: span 2;
+  color: white;
+  background: black;
+}
+/* Fill the tile behind its text. */
+.visual .photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.58;
+}
+/* Use sage for the last tile. */
+.sage {
+  background: var(--sage);
+}
+/* Adjust cover spacing on phones and tablets. */
+@media (max-width: 760px) {
+  /* Preserve room for navigation and the pedestrian. */
+  .hero {
+    height: 680px;
+    background-position: 80% center;
+  }
+  /* Break the name across two lines. */
+  .identity {
+    top: 24%;
+    left: 7%;
+  }
+  /* Fit long first names on narrow phones. */
+  .identity h1 {
+    font-size: min(17vw, 80px);
+  }
+  /* Give the surname its own line. */
+  .identity em {
+    display: block;
+  }
+  /* Keep the caption above the project action. */
+  .intro {
+    left: 7%;
+    width: 85%;
+    bottom: 23%;
+  }
+  /* Simplify the glass card on phones. */
+  .hero aside {
+    left: 7%;
+    top: auto;
+    bottom: 5%;
+    right: auto;
+    width: auto;
+    padding: 8px;
+  }
+  /* Show only the action in the compact card. */
+  aside h3,
+  aside small {
+    display: none;
+  }
+  /* Stack the editorial content. */
+  .bio,
+  .subjects,
+  .bento {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  /* Reset grid spans for narrow screens. */
+  .wide,
+  .visual {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  /* Align the statement with mobile text. */
+  #about h2 {
+    text-align: left;
+  }
+}
+/* Keep the preview clear of the name on intermediate screens. */
+@media (min-width: 761px) and (max-width: 970px) {
+  /* Anchor the panel beneath the title when horizontal space is limited. */
+  .hero aside {
+    top: auto;
+    bottom: 4%;
+  }
+}

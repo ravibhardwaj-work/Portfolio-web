@@ -1,0 +1,39 @@
+/* Keep the original demo panels separate from research articles. */
+.demos article {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  background: var(--white);
+  padding: 36px 12px;
+  margin: 20px 0;
+  border-radius: var(--radius);
+}
+/* Enlarge the focus time without shifting digits. */
+.timer strong {
+  font-size: clamp(52px, 8vw, 100px);
+  font-variant-numeric: tabular-nums;
+}
+/* Keep demo controls easy to tap. */
+.demos button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid;
+  padding: 10px 20px;
+  border-radius: var(--pill);
+  margin: 4px;
+}
+/* Fit all five hex codes in one row. */
+.colors {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: min(100%, 560px);
+  text-align: center;
+  font: clamp(9px, 2.6vw, 14px) monospace;
+  user-select: all;
+}
+/* Match swatches to the column width. */
+.colors svg {
+  display: block;
+  width: 100%;
+}
